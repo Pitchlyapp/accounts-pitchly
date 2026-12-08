@@ -1,6 +1,6 @@
 // the fields available to logged in users about themselves, and fields visible to others
 // we want to make accessToken available, but not refreshToken, so calls can be made to the Pitchly API
-const loggedInUserFields = ['id', 'name', 'email', 'picture', 'organizationId', 'accessToken', 'accessTokenExpiresAt', 'updatedAt', 'tier', 'tierSettings'];
+const loggedInUserFields = ['id', 'name', 'email', 'picture', 'organizationId', 'accessToken', 'accessTokenExpiresAt', 'updatedAt', 'tier', 'tierSettings', 'addinEnabled'];
 const otherUserFields = ['id', 'name', 'picture', 'organizationId'];
 
 // defines which fields are automatically published when the autopublish package is added
@@ -159,6 +159,9 @@ Meteor.methods({
                 tier
                 tierSettings
               }
+              organization {
+                addinEnabled
+              }
             }`
           })
         }).await();
@@ -173,7 +176,8 @@ Meteor.methods({
             'services.pitchly.picture': response.data.viewer.person.image,
             'services.pitchly.tier': response.data.viewer.tier,
             'services.pitchly.tierSettings': response.data.viewer.tierSettings,
-            'services.pitchly.updatedAt': Date.now()
+            'services.pitchly.updatedAt': Date.now(),
+            'services.pitchly.addinEnabled': response.data.organization?.addinEnabled
           }
         });
         return response.data;
